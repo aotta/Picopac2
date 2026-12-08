@@ -5,6 +5,12 @@ multicart for the Philips Videopac / Magnavox Odyssey² built on the cheap "purp
 RP2040 Pico clone. The hardware is the same as PicoPAC: no change to the board is
 needed (the optional The Voice output uses two free pins, GP28/GP29).
 
+![Splash screen and menu](pictures/menu.png)
+
+| C7420 BASIC on a Videopac+ G7400 | C7010 Chess |
+|---|---|
+| ![BASIC](pictures/g7420_basic.jpeg) | ![Chess](pictures/g7010_chess.jpeg) |
+
 **WARNING!** The "purple" Pico does not have the same pinout as the original green
 Raspberry Pi Pico: you MUST use the clone or you may damage your hardware.
 
@@ -78,6 +84,7 @@ because it contains a game ROM.
 | `VSC-PicoPAC2` | firmware sources (Pico SDK 1.5.1, VS Code) |
 | `selectgame2` | menu sources (8048 assembler); `python build.py` rebuilds `VSC-PicoPAC2/menu_rom.h` |
 | `bin` | ready-to-flash firmware |
+| `pictures` | screenshots and photos |
 
 The PCB, Gerber files and 3D printed shell are those of
 [PicoPAC](https://github.com/aotta/PicoPAC).
