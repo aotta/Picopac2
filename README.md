@@ -89,10 +89,17 @@ Turtles.
 
 Audio is a PWM signal on **GP28**; GP29 carries the same signal inverted.
 
-* Simplest: a passive piezo disc between GP28 and GND (an *active* buzzer, the kind
-  that beeps on its own with DC, does not work).
-* Louder: the piezo between GP28 and GP29 (bridge output).
-* Best: GP28 through an RC low-pass filter (e.g. 1 kΩ + 10 nF) to a small amplifier.
+* **Passive buzzer** (recommended): a small 12 mm *passive* magnetic buzzer between
+  GP28 and GND. Users report it is much louder and clearer than a piezo disc, and it
+  fits in the cartridge shell (a 12 mm hole in the front lets the sound out).
+* **Piezo disc** between GP28 and GND: works, but the volume is very low. Connecting
+  it between GP28 and GP29 (bridge output) makes it a little louder.
+* **Amplified speaker**: GP28 through an RC low-pass filter (e.g. 1 kΩ + 10 nF) to the
+  input of a small amplifier or powered speaker. This is the loudest option.
+
+An *active* buzzer (the kind that beeps on its own when connected to a battery) has
+its own oscillator and is not recommended: it is made to play a single tone, not
+speech.
 
 ## Auto-start build
 
