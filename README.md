@@ -41,21 +41,53 @@ Tested on a Videopac+ G7400.
    (`.bin` or `.rom`) to it, in folders if you like.
 3. For the Chess and BASIC modules, prepare the ROM files as explained in
    [VSC-PicoPAC2/README.md](VSC-PicoPAC2/README.md#rom-files).
+4. For The Voice, create a folder called `voice` in the root of the PicoPAC drive and
+   copy the speech ROMs into it (see [The Voice](#the-voice) below).
 
 No ROM is included in this repository: use your own dumps.
 
 ## The Voice
 
-Put the speech ROMs in a folder called `/voice` or `/O2Voice` on the PicoPAC drive:
+### Where to put the ROMs
 
-| File | Content |
-|---|---|
-| `sp0256b-019.bin` | internal ROM of the SP0256B-019 (2 KB) |
-| `spr128-003.bin` | speech ROM of The Voice (16 KB) |
-| `spr128-004.bin` | speech ROM of the Sid the Spellbinder cartridge (16 KB, optional) |
+The speech ROMs are not included. They are the same files used by MAME for The Voice
+(`o2voice`): `sp0256b-019.bin` comes from the SP0256 chip, the two `spr128` files from
+the speech ROMs of the module.
 
-If the ROMs are found, The Voice is enabled for standard 2/4/8 KB games. Audio is a
-PWM signal on **GP28**; GP29 carries the same signal inverted.
+1. Connect the PicoPAC to the PC by USB: it shows up as a flash drive.
+2. In the **root** of the drive create a folder called `voice` (`O2Voice` works too).
+3. Copy the ROM files into it, **with exactly these names**:
+
+| File | Size | Content | Needed |
+|---|---|---|---|
+| `sp0256b-019.bin` | 2048 bytes | internal ROM of the SP0256B-019 | yes |
+| `spr128-003.bin` | 16384 bytes | speech ROM of The Voice | yes |
+| `spr128-004.bin` | 16384 bytes | speech ROM of the Sid the Spellbinder cartridge | only for Sid the Spellbinder |
+
+The drive then looks like this:
+
+```
+PicoPAC drive
+├── voice
+│   ├── sp0256b-019.bin
+│   ├── spr128-003.bin
+│   └── spr128-004.bin
+├── BASIC
+├── 01 Speedway.bin
+├── ...
+```
+
+4. Eject the drive and restart the console.
+
+The firmware reads the ROMs every time a game is started. If the first two files are
+found with the right size, The Voice is enabled for standard 2/4/8 KB games; if they
+are missing, the games simply run without speech. Games written for The Voice include
+Nimble Numbers Ned, Type & Tell, Smithereens, Sid the Spellbinder, Killer Bees and
+Turtles.
+
+### Audio output
+
+Audio is a PWM signal on **GP28**; GP29 carries the same signal inverted.
 
 * Simplest: a passive piezo disc between GP28 and GND (an *active* buzzer, the kind
   that beeps on its own with DC, does not work).
